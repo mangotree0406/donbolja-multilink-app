@@ -58,8 +58,14 @@
   @keyframes mc0{0%{transform:translateY(-36px);opacity:0}10%{transform:translateY(0);opacity:1}13%{transform:translateY(-3px)}16%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
   @keyframes mc1{0%,18%{transform:translateY(-36px);opacity:0}28%{transform:translateY(0);opacity:1}31%{transform:translateY(-3px)}34%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
   @keyframes mc2{0%,36%{transform:translateY(-36px);opacity:0}46%{transform:translateY(0);opacity:1}49%{transform:translateY(-3px)}52%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
-  .big.home{margin-top:24px;background:linear-gradient(135deg,#1f2937,#111827);box-shadow:0 6px 18px rgba(17,24,39,.3)}
-  .big.home small{display:block;margin-top:4px;color:#fcd34d;opacity:1;font-weight:700}
+  @property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+  .big.home{margin-top:24px;color:#111827;border:3px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,
+      conic-gradient(from var(--ga),#e0a50e 0deg,#c98a0b 60deg,#e0a50e 250deg,#fff8d6 300deg,#ffe066 320deg,#e0a50e 345deg) border-box;
+    box-shadow:0 6px 18px rgba(201,138,11,.22);animation:goldRun 4s linear infinite}
+  @keyframes goldRun{to{--ga:360deg}}
+  .big.home small{display:block;margin-top:4px;color:#b7790c;opacity:1;font-weight:800}
+  .big.home .ic{box-shadow:0 2px 6px rgba(0,0,0,.18)}
   .promo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:8px;scrollbar-width:none}
   .promo::-webkit-scrollbar{display:none}
   .promo a{flex:0 0 100%;scroll-snap-align:center;display:block}
