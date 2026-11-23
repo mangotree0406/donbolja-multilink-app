@@ -17,7 +17,9 @@
   nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
   main{padding:24px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:0 auto}
   .page{display:none}.page.on{display:block}
-  .big{display:block;width:100%;margin:0 0 16px;padding:26px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(37,99,235,.25)}
+  .big{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 16px;padding:20px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;font-weight:800;text-align:left;box-shadow:0 6px 18px rgba(37,99,235,.25)}
+  .big .ic{width:52px;height:52px;flex:0 0 52px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .big .tx{flex:1}
   .big:active{transform:scale(.98)}
   .big small{display:block;margin-top:6px;font-size:13px;font-weight:500;opacity:.85}
   .big.empty{background:#cbd5e1;box-shadow:none}
@@ -46,8 +48,14 @@
 
 <main>
   <section id="links" class="page on">
-    <button class="big" data-open="coupang">쿠팡파트너스<small></small></button>
-    <button class="big" data-open="naver">네이버 쇼핑커넥트<small></small></button>
+    <button class="big" data-open="coupang">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M33 16.5A11 11 0 1 0 33 31.5" fill="none" stroke-width="7" stroke-linecap="round" stroke="url(#cpg)"/><defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5352b"/><stop offset=".35" stop-color="#f5a623"/><stop offset=".65" stop-color="#7ac143"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs></svg>
+      <span class="tx">쿠팡파트너스<small></small></span>
+    </button>
+    <button class="big" data-open="naver">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#03c75a"/><path d="M15 13h7l5 10V13h6v22h-7l-5-10v10h-6z" fill="#fff"/></svg>
+      <span class="tx">네이버 쇼핑커넥트<small></small></span>
+    </button>
     <p class="hint">버튼을 누르면 저장한 링크로 바로 이동합니다.<br>링크는 [링크설정]에서 저장하세요.</p>
   </section>
 
