@@ -57,7 +57,6 @@
   @keyframes mc0{0%{transform:translateY(-36px);opacity:0}10%{transform:translateY(0);opacity:1}13%{transform:translateY(-3px)}16%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
   @keyframes mc1{0%,18%{transform:translateY(-36px);opacity:0}28%{transform:translateY(0);opacity:1}31%{transform:translateY(-3px)}34%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
   @keyframes mc2{0%,36%{transform:translateY(-36px);opacity:0}46%{transform:translateY(0);opacity:1}49%{transform:translateY(-3px)}52%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
-  .big.empty .rate b{filter:drop-shadow(0 1px 1px rgba(90,60,0,.9))}
   .big.home{margin-top:24px;background:linear-gradient(135deg,#1f2937,#111827);box-shadow:0 6px 18px rgba(17,24,39,.3)}
   .big.home small{display:block;margin-top:4px;color:#fcd34d;opacity:1;font-weight:700}
   .promo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:8px;scrollbar-width:none}
@@ -71,7 +70,9 @@
   .dots i.on{background:var(--blue);width:18px;border-radius:4px}
   .big:active{transform:scale(.98)}
   .big small{display:block;margin-top:6px;font-size:13px;font-weight:500;opacity:.85}
-  .big.empty{background:#cbd5e1;box-shadow:none}
+  .big.naver{background:linear-gradient(135deg,#03b955,#028a40);box-shadow:0 6px 18px rgba(3,150,70,.28)}
+  .big.naver .ic{box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.2)}
+  .big.empty small{color:#fde68a;opacity:1;font-weight:700}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
   .card label{display:block;font-weight:800;margin-bottom:10px}
   .card input{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px}
@@ -101,7 +102,7 @@
       <img class="ic" src="img/coupang.png" alt="">
       <span class="tx">쿠팡파트너스<small></small></span><span class="rate"><b>3%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
-    <button class="big" data-open="naver">
+    <button class="big naver" data-open="naver">
       <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#03c75a"/><path d="M15 13h7l5 10V13h6v22h-7l-5-10v10h-6z" fill="#fff"/></svg>
       <span class="tx">네이버 쇼핑커넥트<small></small></span><span class="rate"><b>5%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
