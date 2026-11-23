@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ai돈벌자 멀티링크</title>
+<style>
+  :root{--blue:#2563eb;--blue2:#1d4ed8;--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--text:#111827;--sub:#6b7280;--red:#ef4444}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 14px) 16px 0;position:sticky;top:0;z-index:5}
+  h1{margin:0 0 12px;font-size:20px;font-weight:800;text-align:center}
+  h1 span{color:var(--blue)}
+  nav{display:flex}
+  nav button{flex:1;border:0;background:none;padding:12px 0;font-size:16px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent}
+  nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
+  main{padding:24px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:0 auto}
+  .page{display:none}.page.on{display:block}
+  .big{display:block;width:100%;margin:0 0 16px;padding:26px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;font-weight:800;box-shadow:0 6px 18px rgba(37,99,235,.25)}
+  .big:active{transform:scale(.98)}
+  .big small{display:block;margin-top:6px;font-size:13px;font-weight:500;opacity:.85}
+  .big.empty{background:#cbd5e1;box-shadow:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .card label{display:block;font-weight:800;margin-bottom:10px}
+  .card input{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px}
+  .card input:focus{outline:2px solid var(--blue);border-color:transparent}
+  .row{display:flex;gap:8px}
+  .row button{flex:1;padding:12px;border-radius:10px;font-size:15px;font-weight:700;border:0}
+  .save{background:var(--blue);color:#fff}
+  .del{background:#fff;color:var(--red);border:1px solid #fecaca!important}
+  .now{font-size:12px;color:var(--sub);margin-top:10px;word-break:break-all}
+  .hint{color:var(--sub);font-size:13px;text-align:center;line-height:1.6}
+  #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 28px);transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:.92}
+</style>
+</head>
+<body>
+<header>
+  <h1><span>ai돈벌자</span> 멀티링크</h1>
+  <nav>
+    <button data-go="links" class="on">멀티링크</button>
+    <button data-go="settings">링크설정</button>
+  </nav>
+</header>
+
+<main>
+  <section id="links" class="page on">
+    <button class="big" data-open="coupang">쿠팡파트너스<small></small></button>
+    <button class="big" data-open="naver">네이버 쇼핑커넥트<small></small></button>
+    <p class="hint">버튼을 누르면 저장한 링크로 바로 이동합니다.<br>링크는 [링크설정]에서 저장하세요.</p>
+  </section>
+
+  <section id="settings" class="page">
+    <div class="card" data-key="coupang">
+      <label>쿠팡파트너스 링크</label>
+      <input type="url" inputmode="url" placeholder="https://link.coupang.com/..." autocomplete="off" autocapitalize="off">
+      <div class="row"><button class="save">저장</button><button class="del">삭제</button></div>
+      <div class="now"></div>
+    </div>
+    <div class="card" data-key="naver">
+      <label>네이버 쇼핑커넥트 링크</label>
+      <input type="url" inputmode="url" placeholder="https://..." autocomplete="off" autocapitalize="off">
+      <div class="row"><button class="save">저장</button><button class="del">삭제</button></div>
+      <div class="now"></div>
+    </div>
+    <p class="hint">링크는 이 휴대폰 안에만 저장됩니다.</p>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+(function(){
+  var P = (window.Capacitor && Capacitor.Plugins) || {};
+  var store = {
+    get: async function(k){ if (P.Preferences) { return (await P.Preferences.get({key:k})).value || ''; } try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } },
+    set: async function(k,v){ if (P.Preferences) return P.Preferences.set({key:k,value:v}); try { localStorage.setItem(k,v); } catch(e){} },
+    del: async function(k){ if (P.Preferences) return P.Preferences.remove({key:k}); try { localStorage.removeItem(k); } catch(e){} }
+  };
+  var links = {coupang:'', naver:''};
+
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},1800); }
+  function go(id){
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('on', p.id===id); });
+    document.querySelectorAll('nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go===id); });
+    window.scrollTo(0,0);
+  }
+  function fix(u){ u=(u||'').trim(); if(!u) return ''; if(!/^https?:\/\//i.test(u)) u='https://'+u; try { new URL(u); return u; } catch(e){ return null; } }
+  function render(){
+    document.querySelectorAll('[data-open]').forEach(function(b){
+      var v=links[b.dataset.open]; b.classList.toggle('empty', !v);
+      b.querySelector('small').textContent = v ? '' : '링크 미설정';
+    });
+    document.querySelectorAll('.card').forEach(function(c){
+      var v=links[c.dataset.key]; c.querySelector('input').value=v;
+      c.querySelector('.now').textContent = v ? '저장된 링크: '+v : '저장된 링크 없음';
+    });
+  }
+
+  document.querySelectorAll('nav button').forEach(function(b){ b.onclick=function(){ go(b.dataset.go); }; });
+
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.onclick=async function(){
+      var url=links[b.dataset.open];
+      if(!url){ toast('먼저 링크를 저장해 주세요'); go('settings'); return; }
+      if (P.Browser) await P.Browser.open({url:url}); else window.open(url,'_blank');
+    };
+  });
+
+  document.querySelectorAll('.card').forEach(function(c){
+    var k=c.dataset.key, inp=c.querySelector('input');
+    c.querySelector('.save').onclick=async function(){
+      var u=fix(inp.value);
+      if(!u){ toast(u===null ? '올바른 링크가 아닙니다' : '링크를 입력해 주세요'); return; }
+      links[k]=u; await store.set(k,u); render(); inp.blur(); toast('저장했습니다');
+    };
+    c.querySelector('.del').onclick=async function(){
+      if(!links[k]){ toast('저장된 링크가 없습니다'); return; }
+      if(!confirm('이 링크를 삭제할까요?')) return;
+      links[k]=''; await store.del(k); render(); toast('삭제했습니다');
+    };
+  });
+
+  (async function(){ links.coupang=await store.get('coupang'); links.naver=await store.get('naver'); render(); })();
+})();
+</script>
+</body>
+</html>

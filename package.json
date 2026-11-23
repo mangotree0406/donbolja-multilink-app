@@ -1,0 +1,22 @@
+{
+  "name": "aidonbolja-multilink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ai돈벌자 멀티링크 앱 — 쿠팡파트너스·네이버 쇼핑커넥트 링크 바로가기",
+  "scripts": {
+    "sync": "npx cap sync",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#ffffff' --splashBackgroundColor '#ffffff'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.2"
+  }
+}

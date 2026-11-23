@@ -1,0 +1,76 @@
+# ai돈벌자 멀티링크 앱 — Codemagic 클라우드 빌드·스토어 자동 배포 (2026-11-23)
+# 깃허브에 push 하면 자동으로 빌드 → 구글 플레이(내부 테스트) · 테스트플라이트로 올라간다.
+# 미리 할 일(Codemagic 화면, 돈벌자 앱과 공용):
+#  - 안드로이드 업로드 키: Team settings → Code signing identities → Android keystores 이름 donbolja_upload
+#  - 구글 플레이 자동 업로드: 환경 변수 그룹 google_play 에 GCLOUD_SERVICE_ACCOUNT_CREDENTIALS(서비스 계정 JSON)
+#  - 아이폰: Team settings → Integrations → Developer Portal(App Store Connect API 키) 이름 donbolja_asc
+#  - 구글 플레이는 첫 AAB 한 번은 Play Console 에 직접 올려야 그다음부터 자동 업로드가 된다.
+workflows:
+  android-release:
+    name: 안드로이드 — 구글 플레이 자동 업로드
+    instance_type: linux_x2
+    max_build_duration: 60
+    triggering:
+      events: [push]
+      branch_patterns:
+        - pattern: main
+    environment:
+      android_signing:
+        - donbolja_upload
+      groups:
+        - google_play
+      node: 22
+      java: 21
+    scripts:
+      - name: 꾸러미 설치
+        script: npm ci
+      - name: 앱 코드 맞추기
+        script: npx cap sync android
+      - name: AAB 만들기(서명)
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true
+
+  ios-release:
+    name: 아이폰 — 테스트플라이트 자동 업로드
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    triggering:
+      events: [push]
+      branch_patterns:
+        - pattern: main
+    integrations:
+      app_store_connect: donbolja_asc
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.donbolja.multilink
+      node: 22
+      xcode: latest
+    scripts:
+      - name: 꾸러미 설치
+        script: npm ci
+      - name: 앱 코드 맞추기
+        script: npx cap sync ios
+      - name: 서명 파일 적용
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: 빌드 번호
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: IPA 만들기
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
