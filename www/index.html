@@ -42,9 +42,22 @@
   nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
   main{padding:24px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:520px;margin:0 auto}
   .page{display:none}.page.on{display:block}
-  .big{display:flex;align-items:center;gap:16px;width:100%;margin:0 0 16px;padding:20px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;font-weight:800;text-align:left;box-shadow:0 6px 18px rgba(37,99,235,.25)}
-  .big .ic{width:52px;height:52px;flex:0 0 52px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-  .big .tx{flex:1}
+  .big{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:20px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:20px;font-weight:800;text-align:left;box-shadow:0 6px 18px rgba(37,99,235,.25)}
+  .big .ic{width:46px;height:46px;flex:0 0 46px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .big .tx{flex:1;min-width:0;white-space:nowrap;font-size:17px;letter-spacing:-.4px}
+  .big.home .tx{font-size:20px}
+  .big img.ic{object-fit:cover;background:#fff}
+  .rate{display:flex;align-items:flex-end;gap:6px;flex:0 0 auto}
+  .rate b{font-size:22px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff3b0,#ffd447 50%,#f0b31a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(120,72,0,.6))}
+  .mstack{position:relative;width:30px;height:34px}
+  .mstack i{position:absolute;left:1px;width:28px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 38% 35%,#fff6c9 0 18%,#ffd447 38%,#f0b31a 70%,#c98a0b 100%);box-shadow:0 3px 0 #b7790c,inset 0 0 0 1px rgba(255,236,160,.7);animation:2.1s cubic-bezier(.3,.7,.4,1) infinite}
+  .mstack i:nth-child(1){bottom:3px;animation-name:mc0}
+  .mstack i:nth-child(2){bottom:9px;animation-name:mc1}
+  .mstack i:nth-child(3){bottom:15px;animation-name:mc2}
+  @keyframes mc0{0%{transform:translateY(-36px);opacity:0}10%{transform:translateY(0);opacity:1}13%{transform:translateY(-3px)}16%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
+  @keyframes mc1{0%,18%{transform:translateY(-36px);opacity:0}28%{transform:translateY(0);opacity:1}31%{transform:translateY(-3px)}34%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
+  @keyframes mc2{0%,36%{transform:translateY(-36px);opacity:0}46%{transform:translateY(0);opacity:1}49%{transform:translateY(-3px)}52%,86%{transform:translateY(0);opacity:1}100%{opacity:0}}
+  .big.empty .rate b{filter:drop-shadow(0 1px 1px rgba(90,60,0,.9))}
   .big.home{margin-top:24px;background:linear-gradient(135deg,#1f2937,#111827);box-shadow:0 6px 18px rgba(17,24,39,.3)}
   .big.home small{display:block;margin-top:4px;color:#fcd34d;opacity:1;font-weight:700}
   .promo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-top:8px;scrollbar-width:none}
@@ -85,12 +98,12 @@
 <main>
   <section id="links" class="page on">
     <button class="big" data-open="coupang">
-      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#fff"/><path d="M33 16.5A11 11 0 1 0 33 31.5" fill="none" stroke-width="7" stroke-linecap="round" stroke="url(#cpg)"/><defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5352b"/><stop offset=".35" stop-color="#f5a623"/><stop offset=".65" stop-color="#7ac143"/><stop offset="1" stop-color="#1e88e5"/></linearGradient></defs></svg>
-      <span class="tx">쿠팡파트너스<small></small></span>
+      <img class="ic" src="img/coupang.png" alt="">
+      <span class="tx">쿠팡파트너스<small></small></span><span class="rate"><b>3%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
     <button class="big" data-open="naver">
       <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#03c75a"/><path d="M15 13h7l5 10V13h6v22h-7l-5-10v10h-6z" fill="#fff"/></svg>
-      <span class="tx">네이버 쇼핑커넥트<small></small></span>
+      <span class="tx">네이버 쇼핑커넥트<small></small></span><span class="rate"><b>5%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
     <p class="hint">버튼을 누르면 저장한 링크로 바로 이동합니다.<br>링크는 [링크설정]에서 저장하세요.</p>
 
