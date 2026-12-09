@@ -2,6 +2,7 @@ node_modules/
 .DS_Store
 *.keystore
 *.jks
+*.credential.xml
 *.p8
 *.p12
 *.mobileprovision
