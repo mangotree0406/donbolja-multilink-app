@@ -48,6 +48,7 @@
   .big.home{justify-content:center}
   .big.home .tx{font-size:20px;flex:0 0 auto;text-align:center}
   .big img.ic{object-fit:cover;background:#fff}
+  .big .generic-icon{display:grid;place-items:center;background:#fff;color:#2563eb;font-size:25px;font-weight:800}
   .rate{display:flex;align-items:flex-end;gap:6px;flex:0 0 auto}
   .rate b{font-size:22px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff3b0,#ffd447 50%,#f0b31a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(120,72,0,.6))}
   .mstack{position:relative;width:30px;height:34px}
@@ -113,11 +114,11 @@
 <main>
   <section id="links" class="page on">
     <button class="big" data-open="coupang">
-      <img class="ic" src="img/coupang.png" alt="">
+      <span class="ic generic-icon" aria-hidden="true">↗</span>
       <span class="tx">쿠팡파트너스<small></small></span><span class="rate"><b>3%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
     <button class="big naver" data-open="naver">
-      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#03c75a"/><path d="M15 13h7l5 10V13h6v22h-7l-5-10v10h-6z" fill="#fff"/></svg>
+      <span class="ic generic-icon" aria-hidden="true">↗</span>
       <span class="tx">네이버 쇼핑커넥트<small></small></span><span class="rate"><b>5%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
 
@@ -127,10 +128,8 @@
     </button>
 
     <div class="promo" id="promo">
-      <a data-url="https://donbolja.com/?src=multilink"><img src="promo/promo1.jpg" alt="나도 3%~99% 판매 수수료 자동화로 돈 벌고 싶으신 분"></a>
-      <a data-url="https://donbolja.com/?src=multilink"><img src="promo/promo2.jpg" alt="AI 프로그램이 소싱·영상·업로드까지 자동, 1대1 원격 설치 지원"></a>
+      <a data-url="https://donbolja.com/?src=multilink"><img src="promo/multilink-generic.png" alt="멀티링크로 쇼핑 링크를 한곳에서 관리하세요"></a>
     </div>
-    <div class="dots"><i class="on"></i><i></i></div>
 
   </section>
 
