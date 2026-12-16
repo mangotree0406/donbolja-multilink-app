@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>ai돈벌자 멀티링크</title>
+<title>Ai code blue 멀티링크</title>
 <style>
   :root{--blue:#2563eb;--blue2:#1d4ed8;--bg:#f5f7fb;--card:#fff;--line:#e3e8f0;--text:#111827;--sub:#6b7280;--red:#ef4444}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
   header{background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 14px) 16px 0;position:sticky;top:0;z-index:5}
   .brand{display:flex;flex-direction:column;align-items:center;margin:0 0 8px}
+  .brand .cblogo{width:240px;max-width:72vw;height:auto;display:block}
   .brand .sub{margin-top:6px;font-size:14px;font-weight:800;color:var(--blue);letter-spacing:2px}
   .dlogo { display: inline-flex; align-items: flex-end; gap: 10px; margin: 0; text-decoration: none; }
   .dlogo .stack { position: relative; width: 54px; height: 66px; flex: 0 0 54px; }
@@ -46,9 +47,10 @@
   .big .ic{width:46px;height:46px;flex:0 0 46px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
   .big .tx{flex:1;min-width:0;white-space:nowrap;font-size:17px;letter-spacing:-.4px}
   .big.home{justify-content:center}
-  .big.home .tx{font-size:20px;flex:0 0 auto;text-align:center}
+  .big.home .tx{font-size:clamp(14px,4.5vw,20px);flex:0 1 auto;min-width:0;text-align:center;word-break:keep-all;letter-spacing:-.3px}
   .big img.ic{object-fit:cover;background:#fff}
-  .big .generic-icon{display:grid;place-items:center;background:#fff;color:#2563eb;font-size:25px;font-weight:800}
+  .big .generic-icon{display:grid;place-items:center;background:#fff;color:#1d4ed8;font-size:30px;font-weight:900;font-family:Arial Black,Arial,sans-serif;line-height:1}
+  .big .generic-icon.nv{color:#03a94f}
   .rate{display:flex;align-items:flex-end;gap:6px;flex:0 0 auto}
   .rate b{font-size:22px;font-weight:900;line-height:1;background:linear-gradient(180deg,#fff3b0,#ffd447 50%,#f0b31a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(120,72,0,.6))}
   .mstack{position:relative;width:30px;height:34px}
@@ -85,6 +87,12 @@
   .big small{display:block;margin-top:6px;font-size:13px;font-weight:500;opacity:.85}
   .big.naver{background:linear-gradient(135deg,#03b955,#028a40);box-shadow:0 6px 18px rgba(3,150,70,.28)}
   .big.naver .ic{box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.2)}
+  .big.yt{background:linear-gradient(135deg,#ff1f1f,#c40000);box-shadow:0 6px 18px rgba(220,0,0,.28)}
+  .big.yt .ic{background:#fff;padding:8px 8px 8px 9px;box-sizing:border-box;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.2)}
+  .big.yt .rate b{font-size:19px;letter-spacing:-.5px}
+  .big.ali{background:linear-gradient(135deg,#ff7a1a,#e04e00);box-shadow:0 6px 18px rgba(230,90,0,.28)}
+  .big.ali .ic{box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.2)}
+  .big .generic-icon.al{color:#ff5a00;font-size:19px;letter-spacing:-.5px}
   .big.empty small{color:#fde68a;opacity:1;font-weight:700}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
   .card label{display:block;font-weight:800;margin-bottom:10px}
@@ -104,7 +112,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span class="dlogo" aria-label="Ai돈벌자"><span class="stack" aria-hidden="true"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><b class="shine">✦</b></span><span class="word">Ai돈벌자</span></span><span class="sub">멀티링크</span></div>
+  <div class="brand"><img class="cblogo" src="img/logo-aicodeblue.png" alt="Ai code blue"><span class="sub">멀티링크</span></div>
   <nav>
     <button data-go="links" class="on">멀티링크</button>
     <button data-go="settings">링크설정</button>
@@ -114,17 +122,25 @@
 <main>
   <section id="links" class="page on">
     <button class="big" data-open="coupang">
-      <span class="ic generic-icon" aria-hidden="true">↗</span>
+      <span class="ic generic-icon" aria-hidden="true">C</span>
       <span class="tx">쿠팡파트너스<small></small></span><span class="rate"><b>3%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
     <button class="big naver" data-open="naver">
-      <span class="ic generic-icon" aria-hidden="true">↗</span>
+      <span class="ic generic-icon nv" aria-hidden="true">N</span>
       <span class="tx">네이버 쇼핑커넥트<small></small></span><span class="rate"><b>5%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="big yt" data-open="youtube">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5C8.9 3.2 8 3.7 8 4.5z" fill="#e60000"/></svg>
+      <span class="tx">유튜브 쇼핑<small></small></span><span class="rate"><b>6.7%~90%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    </button>
+    <button class="big ali" data-open="aliexpress">
+      <span class="ic generic-icon al" aria-hidden="true">ALi</span>
+      <span class="tx">알리익스프레스<small></small></span><span class="rate"><b>3%~9%</b><span class="mstack" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </button>
 
     <button class="big home" data-url="https://donbolja.com/?src=multilink">
-      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd95a"/><stop offset="1" stop-color="#e09a00"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#111827"/><g stroke="#ffeca0" stroke-opacity=".7" stroke-width="1"><path d="M10 33v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="33" rx="14" ry="4.5" fill="url(#hg)"/><path d="M10 26v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="26" rx="14" ry="4.5" fill="url(#hg)"/><path d="M10 19v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="19" rx="14" ry="4.5" fill="url(#hg)"/></g><path d="M38 6q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4z" fill="#f5b70f"/></svg>
-      <span class="tx">Ai 풀오토 자동화<small>홈페이지 이동</small></span><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i>
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd95a"/><stop offset="1" stop-color="#e09a00"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#032ba2"/><g stroke="#ffeca0" stroke-opacity=".7" stroke-width="1"><path d="M10 33v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="33" rx="14" ry="4.5" fill="url(#hg)"/><path d="M10 26v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="26" rx="14" ry="4.5" fill="url(#hg)"/><path d="M10 19v3a14 4.5 0 0 0 28 0v-3z" fill="#b7790c"/><ellipse cx="24" cy="19" rx="14" ry="4.5" fill="url(#hg)"/></g><path d="M38 6q0 4 4 4q-4 0-4 4q0-4-4-4q4 0 4-4z" fill="#f5b70f"/></svg>
+      <span class="tx">어필리에이트 수수료 나도 해보자<small>홈페이지 이동</small></span><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i><i class="spk" aria-hidden="true">✦</i>
     </button>
 
     <div class="promo" id="promo">
@@ -146,6 +162,18 @@
       <div class="row"><button class="save">저장</button><button class="del">삭제</button></div>
       <div class="now"></div>
     </div>
+    <div class="card" data-key="youtube">
+      <label>유튜브 쇼핑 링크</label>
+      <input type="url" inputmode="url" placeholder="https://..." autocomplete="off" autocapitalize="off">
+      <div class="row"><button class="save">저장</button><button class="del">삭제</button></div>
+      <div class="now"></div>
+    </div>
+    <div class="card" data-key="aliexpress">
+      <label>알리익스프레스 링크</label>
+      <input type="url" inputmode="url" placeholder="https://..." autocomplete="off" autocapitalize="off">
+      <div class="row"><button class="save">저장</button><button class="del">삭제</button></div>
+      <div class="now"></div>
+    </div>
     <p class="hint">링크는 기기에 저장되며 자동 백업되지 않습니다. 기기 변경이나 앱 삭제 시 다시 입력해야 할 수 있습니다.</p>
     <p class="hint"><a href="privacy.html">개인정보처리방침</a></p>
   </section>
@@ -160,7 +188,7 @@
     set: async function(k,v){ if (P.Preferences) return P.Preferences.set({key:k,value:v}); try { localStorage.setItem(k,v); } catch(e){} },
     del: async function(k){ if (P.Preferences) return P.Preferences.remove({key:k}); try { localStorage.removeItem(k); } catch(e){} }
   };
-  var links = {coupang:'', naver:''};
+  var links = {coupang:'', naver:'', youtube:'', aliexpress:''};
 
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('on');},1800); }
   function go(id){
@@ -229,7 +257,7 @@
     };
   });
 
-  (async function(){ links.coupang=await store.get('coupang'); links.naver=await store.get('naver'); render(); })();
+  (async function(){ links.coupang=await store.get('coupang'); links.naver=await store.get('naver'); links.youtube=await store.get('youtube'); links.aliexpress=await store.get('aliexpress'); render(); })();
 })();
 </script>
 </body>

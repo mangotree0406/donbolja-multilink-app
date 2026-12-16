@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ai돈벌자 멀티링크</string>
-    <string name="title_activity_main">ai돈벌자 멀티링크</string>
+    <string name="app_name">Ai code blue 멀티링크</string>
+    <string name="title_activity_main">Ai code blue 멀티링크</string>
     <string name="package_name">com.donbolja.multilink</string>
     <string name="custom_url_scheme">com.donbolja.multilink</string>
 </resources>
